@@ -2,7 +2,7 @@
 
 A silent macOS screen saver that turns Webb’s portrait of a newborn star into a pair of slowly unfolding wings. All 1,089,787 particles move together in three dimensions. The animation runs locally with Metal and has a software fallback.
 
-[**Download for Mac · 1.0.0**](./Vesper-1.0.0-macOS.zip?raw=true)　·　[SHA-256](./Vesper-1.0.0-macOS.zip.sha256)　·　[中文安装说明](#中文安装说明)
+[**Download for Mac · 1.0.0**](https://github.com/reallamberry-hyun/vesper/releases/download/v1.0.0/Vesper-1.0.0-macOS.zip)　·　[SHA-256](https://github.com/reallamberry-hyun/vesper/releases/download/v1.0.0/Vesper-1.0.0-macOS.zip.sha256)　·　[中文安装说明](#中文安装说明)
 
 ![Two veils of silver and warm stardust unfold against a black background.](./vesper.jpg)
 
@@ -30,7 +30,7 @@ For automatic playback, set the screen saver to start before the display goes to
 
 《蚀翼》将韦布空间望远镜拍摄的原恒星 L1527 转成 109 万个粒子。冷银色的薄雾逐渐舒展，聚成亮边，再散回黑暗。屏保在本机实时绘制，无声、无需联网。
 
-1. [下载通用版安装包](./Vesper-1.0.0-macOS.zip?raw=true)，解压后双击 **蚀翼.saver**，根据提示为当前用户安装。
+1. [下载通用版安装包](https://github.com/reallamberry-hyun/vesper/releases/download/v1.0.0/Vesper-1.0.0-macOS.zip)，解压后双击 **蚀翼.saver**，根据提示为当前用户安装。
 2. 在 macOS 26 中打开 **系统设置 → 墙纸 → 屏幕保护程序 → 自定义 → 其他 → 全部显示**，选择 **蚀翼**。旧版系统的入口可能不同。
 3. 如需自动播放，请让屏保先于显示器休眠启动，保留原有的密码要求。
 
