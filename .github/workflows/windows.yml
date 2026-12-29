@@ -1,0 +1,53 @@
+name: Verify Windows screen saver
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Vesper-1.0.0-Windows-x64.zip'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check download and unpack
+        shell: pwsh
+        run: |
+          $zip = 'Vesper-1.0.0-Windows-x64.zip'
+          $want = (Get-Content "$zip.sha256" -Raw).Split(' ')[0]
+          if ((Get-FileHash $zip).Hash -ne $want) { throw 'Checksum mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath dist
+      - name: Test the shipped screen saver on Direct3D 11 WARP
+        working-directory: dist/Vesper-1.0.0-Windows-x64
+        shell: pwsh
+        run: |
+          $info = [Diagnostics.ProcessStartInfo]::new((Resolve-Path Vesper.scr).Path, '--verify')
+          $info.UseShellExecute = $false
+          $p = [Diagnostics.Process]::Start($info)
+          $p.WaitForExit()
+          if ($p.ExitCode -ne 0) { throw "Verification failed with code $($p.ExitCode)" }
+      - name: Rebuild from source with Microsoft C++
+        working-directory: dist/Vesper-1.0.0-Windows-x64/Source
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS=%%i"
+          call "%VS%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          call build.cmd || exit /b 1
+      - name: Verify the rebuilt screen saver
+        working-directory: dist/Vesper-1.0.0-Windows-x64/Source/build
+        shell: pwsh
+        run: |
+          $info = [Diagnostics.ProcessStartInfo]::new((Resolve-Path Vesper.scr).Path, '--verify')
+          $info.UseShellExecute = $false
+          $p = [Diagnostics.Process]::Start($info)
+          $p.WaitForExit()
+          if ($p.ExitCode -ne 0) { throw "Verification failed with code $($p.ExitCode)" }
